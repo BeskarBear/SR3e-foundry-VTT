@@ -1,0 +1,68 @@
+{{!-- Matrix Panel — SR3 Decker --}}
+<div class="matrix-panel">
+  <h3 class="section-label">Matrix</h3>
+
+  <div class="deck-stats">
+    <h4>Cyberdeck</h4>
+    <div class="form-group">
+      <label>Model</label>
+      <input type="text" name="system.matrix.deckModel" value="{{system.matrix.deckModel}}" placeholder="Deck model…"/>
+    </div>
+    <div class="deck-stat-grid">
+      {{#each (array "mpcp" "bod" "sensor" "masking" "evasion" "hardening") as |stat|}}
+      <div class="deck-stat">
+        <label>{{stat}}</label>
+        <input type="number" name="system.matrix.{{stat}}"
+               value="{{lookup ../system.matrix stat}}"
+               min="0" class="deck-stat-val"/>
+      </div>
+      {{/each}}
+    </div>
+    <div class="deck-stat">
+      <label>Deck Mode</label>
+      <select name="system.matrix.deckMode">
+        {{#each (array "physical" "vr" "hotSim") as |m|}}
+        <option value="{{m}}" {{#if (eq ../system.matrix.deckMode m)}}selected{{/if}}>{{m}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="deck-stat">
+      <label>Security Tally</label>
+      <input type="number" name="system.matrix.securityTally" value="{{system.matrix.securityTally}}" min="0"/>
+    </div>
+  </div>
+
+  <div class="hacking-pool-display">
+    <span class="label">Hacking Pool</span>
+    <span class="value">(INT {{attrs.intelligence}} + MPCP {{system.matrix.mpcp}}) ÷ 3 = <strong>{{derived.hackingPoolMax}}</strong></span>
+    <div class="pool-values">
+      <input type="number" name="system.pools.hacking.current"
+             value="{{system.pools.hacking.current}}"
+             min="0" class="pool-current"/>
+      <span>/ {{derived.hackingPoolMax}}</span>
+      <button type="button" class="pool-reset-btn" data-action="reset-pool" data-pool="hacking" title="Reset">↺</button>
+    </div>
+  </div>
+
+  {{!-- Programs --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Programs</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="program">+</button>
+    </div>
+    {{#each programs as |p|}}
+    <div class="item-row" data-item-id="{{p.id}}">
+      <img class="item-img" src="{{p.img}}" alt="{{p.name}}"/>
+      <span class="item-name">{{p.name}}</span>
+      <span class="item-type">{{p.system.programType}}</span>
+      <span class="item-rating">R{{p.system.rating}}</span>
+      <span class="item-active {{#if p.system.active}}active{{/if}}">
+        {{#if p.system.active}}●{{else}}○{{/if}}
+      </span>
+      <button type="button" class="item-action-btn" data-action="item-edit" title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+</div>

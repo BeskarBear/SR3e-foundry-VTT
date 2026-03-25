@@ -1,0 +1,90 @@
+{{!-- Spirit Sheet — SR3 --}}
+<div class="sr3-sheet spirit-sheet">
+
+  <header class="sheet-header spirit-header">
+    <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img">
+    <div class="header-fields">
+      <h1><input type="text" name="name" value="{{actor.name}}"/></h1>
+      <div class="spirit-meta">
+        <div class="form-group">
+          <label>Type</label>
+          <select name="system.spiritType">
+            {{#each (array "nature" "elemental" "guardian" "mentor" "toxic" "shadow" "insect" "other") as |t|}}
+            <option value="{{t}}" {{#if (eq ../system.spiritType t)}}selected{{/if}}>{{t}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Domain / Element</label>
+          <input type="text" name="system.domain" value="{{system.domain}}"/>
+        </div>
+        <div class="form-group">
+          <label>Force</label>
+          <input type="number" name="system.force" value="{{system.force}}" min="1" max="12"/>
+        </div>
+        <div class="form-group">
+          <label>Services</label>
+          <input type="number" name="system.services.remaining" value="{{system.services.remaining}}" min="0" class="services-remaining"/>
+          <span>/</span>
+          <input type="number" name="system.services.total"     value="{{system.services.total}}"     min="0" class="services-total"/>
+          <button type="button" data-action="spend-service" title="Spend service">−1</button>
+        </div>
+        <div class="form-group">
+          <label>Summoner</label>
+          <input type="text" name="system.summoner" value="{{system.summoner}}"/>
+        </div>
+        <div class="form-group">
+          <label>Materialized</label>
+          <input type="checkbox" name="system.materialized" {{#if system.materialized}}checked{{/if}}/>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="spirit-attrs-grid">
+    {{#each (array "body" "quickness" "strength" "charisma" "intelligence" "willpower" "essence" "reaction" "magic") as |a|}}
+    <div class="attr-cell">
+      <label>{{a}}</label>
+      <input type="number" name="system.attributes.{{a}}"
+             value="{{lookup ../system.attributes a}}"
+             min="0" max="12"
+             step="{{#if (eq a 'essence')}}0.01{{else}}1{{/if}}"/>
+    </div>
+    {{/each}}
+    <div class="attr-cell derived">
+      <label>Combat Pool</label>
+      <span>{{derived.combatPoolMax}}</span>
+    </div>
+  </div>
+
+  <div class="spirit-damage">
+    <h4>Damage</h4>
+    {{#each (array "light" "moderate" "serious" "deadly") as |level|}}
+    <div class="form-group inline">
+      <label>{{level}}</label>
+      <input type="number"
+             name="system.damage.{{level}}"
+             value="{{lookup ../system.damage level}}"
+             min="0" max="{{#if (eq level 'deadly')}}1{{else}}3{{/if}}"/>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="spirit-powers">
+    <div class="item-section-header">
+      <h4>Powers</h4>
+    </div>
+    {{#each system.powers as |p idx|}}
+    <div class="power-row">
+      <input type="text" name="system.powers.{{idx}}.name" value="{{p.name}}" placeholder="Power name"/>
+      <input type="text" name="system.powers.{{idx}}.notes" value="{{p.notes}}" placeholder="Notes"/>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="form-group full">
+    <label>Notes</label>
+    <textarea name="system.notes" rows="3">{{system.notes}}</textarea>
+  </div>
+
+</div>

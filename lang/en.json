@@ -1,0 +1,57 @@
+{
+  "SR3.SheetCharacter": "Shadowrun 3E Character",
+  "SR3.SheetNPC":       "Shadowrun 3E NPC",
+  "SR3.SheetSpirit":    "Shadowrun 3E Spirit",
+  "SR3.SheetVehicle":   "Shadowrun 3E Vehicle",
+  "SR3.SheetItem":      "Shadowrun 3E Item",
+
+  "SR3.Attribute.body":         "Body",
+  "SR3.Attribute.quickness":    "Quickness",
+  "SR3.Attribute.strength":     "Strength",
+  "SR3.Attribute.charisma":     "Charisma",
+  "SR3.Attribute.intelligence": "Intelligence",
+  "SR3.Attribute.willpower":    "Willpower",
+  "SR3.Attribute.essence":      "Essence",
+  "SR3.Attribute.reaction":     "Reaction",
+  "SR3.Attribute.magic":        "Magic",
+
+  "SR3.Pool.combat":  "Combat Pool",
+  "SR3.Pool.spell":   "Spell Pool",
+  "SR3.Pool.hacking": "Hacking Pool",
+  "SR3.Pool.astral":  "Astral Combat Pool",
+  "SR3.Pool.control": "Control Pool",
+  "SR3.Pool.karma":   "Karma Pool",
+
+  "SR3.DamageLevel.L": "Light",
+  "SR3.DamageLevel.M": "Moderate",
+  "SR3.DamageLevel.S": "Serious",
+  "SR3.DamageLevel.D": "Deadly",
+
+  "SR3.WeaponType.melee":     "Melee",
+  "SR3.WeaponType.ranged":    "Ranged",
+  "SR3.WeaponType.thrown":    "Thrown",
+  "SR3.WeaponType.grenade":   "Grenade",
+  "SR3.WeaponType.explosive": "Explosive",
+
+  "SR3.Grade.used":     "Used (×1.25)",
+  "SR3.Grade.standard": "Standard (×1.0)",
+  "SR3.Grade.alpha":    "Alphaware (×0.8)",
+  "SR3.Grade.beta":     "Betaware (×0.6)",
+  "SR3.Grade.delta":    "Deltaware (×0.5)",
+
+  "SR3.Tradition.fullMage":      "Full Mage (Hermetic)",
+  "SR3.Tradition.physicalAdept": "Physical Adept",
+  "SR3.Tradition.shaman":        "Shaman",
+  "SR3.Tradition.aspectMage":    "Aspected Magician",
+  "SR3.Tradition.aspectShaman":  "Aspected Shaman",
+  "SR3.Tradition.none":          "Mundane",
+
+  "SR3.Priority.A": "A",
+  "SR3.Priority.B": "B",
+  "SR3.Priority.C": "C",
+  "SR3.Priority.D": "D",
+  "SR3.Priority.E": "E",
+
+  "SR3.Setting.DefaultTN":      "Default Target Number",
+  "SR3.Setting.DefaultTN.hint": "Base TN used when no other modifier applies. SR3 default is 4."
+}

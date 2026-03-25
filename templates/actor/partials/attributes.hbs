@@ -1,0 +1,62 @@
+{{!-- Attributes panel — SR3 --}}
+<div class="attributes-panel">
+  <h3 class="section-label">Attributes</h3>
+  <div class="attributes-grid">
+
+    {{#each (array "body" "quickness" "strength" "charisma" "intelligence" "willpower") as |attrName|}}
+    <div class="attribute-row">
+      <span class="attr-label">{{attrName}}</span>
+      <input type="number" name="system.attributes.{{attrName}}.base"
+             value="{{lookup (lookup ../system.attributes attrName) 'base'}}"
+             min="1" max="12" class="attr-base"/>
+      <span class="attr-aug-sep">+</span>
+      <input type="number" name="system.attributes.{{attrName}}.augmented"
+             value="{{lookup (lookup ../system.attributes attrName) 'augmented'}}"
+             min="0" class="attr-aug"/>
+      <span class="attr-total">= {{lookup ../attrs attrName}}</span>
+    </div>
+    {{/each}}
+
+    {{!-- Essence (float) --}}
+    <div class="attribute-row essence">
+      <span class="attr-label">Essence</span>
+      <input type="number" name="system.attributes.essence"
+             value="{{system.attributes.essence}}"
+             min="0" max="6" step="0.01" class="attr-base"/>
+      <span class="attr-total essence-val">= {{attrs.essence}}</span>
+    </div>
+
+    {{!-- Reaction (derived) --}}
+    <div class="attribute-row reaction">
+      <span class="attr-label">Reaction</span>
+      <span class="attr-derived-note">(QUI+INT)/2</span>
+      <input type="number" name="system.attributes.reaction.augmented"
+             value="{{system.attributes.reaction.augmented}}"
+             min="0" class="attr-aug" title="Augmentation bonus"/>
+      <span class="attr-total">= {{derived.reaction}}</span>
+    </div>
+
+    {{!-- Magic (Awakened only) --}}
+    <div class="attribute-row magic {{#unless isAwakened}}mundane{{/unless}}">
+      <span class="attr-label">Magic</span>
+      <input type="number" name="system.attributes.magic.base"
+             value="{{system.attributes.magic.base}}"
+             min="0" max="12" class="attr-base"
+             {{#unless isAwakened}}disabled{{/unless}}/>
+      <span class="attr-aug-sep">+</span>
+      <input type="number" name="system.attributes.magic.augmented"
+             value="{{system.attributes.magic.augmented}}"
+             min="0" class="attr-aug"
+             {{#unless isAwakened}}disabled{{/unless}}/>
+      <span class="attr-total">= {{attrs.magic}}</span>
+    </div>
+
+  </div>
+
+  <div class="initiative-row">
+    <span class="attr-label">Initiative</span>
+    <span class="init-formula">{{derived.initiativeBase}} + </span>
+    <input type="number" name="system.initiativeDice" value="{{system.initiativeDice}}" min="1" max="4" class="init-dice"/>
+    <span class="init-label">d6</span>
+  </div>
+</div>

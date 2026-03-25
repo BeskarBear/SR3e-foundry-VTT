@@ -1,0 +1,26 @@
+{{!-- SR3 Reload Dialog --}}
+<div class="sr3-dialog-body reload-dialog">
+
+  <div class="current-status">
+    <span class="loaded-label">Loaded:</span>
+    <span class="loaded-count">{{currentAmmo}}/{{maxAmmo}}</span>
+    <span class="loaded-type">{{currentType}}</span>
+  </div>
+
+  <div class="ammo-select-group">
+    <label for="sr3-ammo-select">Load from inventory:</label>
+    <select id="sr3-ammo-select" class="ammo-select">
+      <option value="">— Keep current type / fill to max —</option>
+      {{#each ammoItems}}
+      <option value="{{this.id}}">
+        {{this.name}} ({{this.system.quantity}} available)
+      </option>
+      {{/each}}
+    </select>
+  </div>
+
+  {{#unless ammoItems.length}}
+  <p class="no-ammo-note"><em>No ammo in inventory — will refill current type to max.</em></p>
+  {{/unless}}
+
+</div>

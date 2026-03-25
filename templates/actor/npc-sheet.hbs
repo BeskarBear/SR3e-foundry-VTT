@@ -1,0 +1,136 @@
+{{!-- NPC Sheet — SR3 --}}
+<div class="sr3-sheet npc-sheet">
+
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img">
+    <div class="header-fields">
+      <h1><input type="text" name="name" value="{{actor.name}}"/></h1>
+      <div class="header-details">
+        <div class="form-group">
+          <label>Archetype</label>
+          <input type="text" name="system.archetype" value="{{system.archetype}}"/>
+        </div>
+        <div class="form-group">
+          <label>Metatype</label>
+          <input type="text" name="system.metatype" value="{{system.metatype}}"/>
+        </div>
+        <div class="form-group">
+          <label>Affiliation</label>
+          <input type="text" name="system.affiliation" value="{{system.affiliation}}"/>
+        </div>
+        <div class="form-group">
+          <label>Threat</label>
+          <select name="system.threat">
+            {{#each (array "goon" "low" "medium" "high" "elite" "boss") as |t|}}
+            <option value="{{t}}" {{#if (eq ../system.threat t)}}selected{{/if}}>{{t}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="npc-pools-compact">
+      <div>Combat Pool: <strong>{{derived.combatPoolMax}}</strong>
+        <input type="number" name="system.pools.combat" value="{{system.pools.combat}}" min="0" class="pool-compact"/></div>
+      <div>Karma Pool: <input type="number" name="system.pools.karma" value="{{system.pools.karma}}" min="0" class="pool-compact"/></div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs" data-group="primary">
+    <a class="item" data-tab="stats">Stats</a>
+    <a class="item" data-tab="gear">Gear</a>
+    <a class="item" data-tab="notes">Notes</a>
+  </nav>
+
+  {{!-- STATS TAB --}}
+  <section class="tab stats" data-group="primary" data-tab="stats">
+
+    <div class="npc-attr-grid">
+      {{#each (array "body" "quickness" "strength" "charisma" "intelligence" "willpower" "essence" "reaction" "magic") as |a|}}
+      <div class="attr-cell">
+        <label>{{a}}</label>
+        <input type="number" name="system.attributes.{{a}}"
+               value="{{lookup ../system.attributes a}}"
+               min="{{#if (eq a 'magic')}}0{{else}}1{{/if}}"
+               max="12"
+               step="{{#if (eq a 'essence')}}0.01{{else}}1{{/if}}"/>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="npc-derived">
+      <span>Reaction (derived): <strong>{{derived.reaction}}</strong></span>
+      <span>Combat Pool: <strong>{{derived.combatPoolMax}}</strong></span>
+      <span>Wound TN mod: <strong>+{{derived.woundTNMod}}</strong></span>
+    </div>
+
+    {{!-- Damage track --}}
+    <div class="npc-damage-grid">
+      {{#each (array "physical" "stun") as |track|}}
+      <div class="damage-track-block">
+        <h5>{{track}}</h5>
+        {{#each (array "light" "moderate" "serious" "deadly") as |level|}}
+        <div class="form-group inline">
+          <label>{{level}}</label>
+          <input type="number"
+                 name="system.damage.{{track}}.{{level}}"
+                 value="{{lookup (lookup ../system.damage track) level}}"
+                 min="0" max="{{#if (eq level 'deadly')}}1{{else}}3{{/if}}"/>
+        </div>
+        {{/each}}
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="form-group">
+      <label>Initiative Dice</label>
+      <input type="number" name="system.initiativeDice" value="{{system.initiativeDice}}" min="1" max="4"/>
+    </div>
+
+    <div class="skill-notes form-group full">
+      <label>Skills &amp; Abilities</label>
+      {{editor system.skillNotes target="system.skillNotes" button=true owner=owner editable=editable}}
+    </div>
+
+  </section>
+
+  {{!-- GEAR TAB --}}
+  <section class="tab gear" data-group="primary" data-tab="gear">
+    <div class="item-section">
+      <div class="item-section-header">
+        <h4>Weapons</h4>
+        <button type="button" class="item-create-btn" data-action="item-create" data-type="weapon">+</button>
+      </div>
+      {{#each weapons as |w|}}
+      <div class="item-row" data-item-id="{{w.id}}">
+        <span class="item-name">{{w.name}}</span>
+        <span class="item-damage">{{w.system.damageString}}</span>
+        <button type="button" class="item-action-btn" data-action="item-edit" title="Edit">✏</button>
+        <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+      </div>
+      {{/each}}
+    </div>
+    <div class="form-group full">
+      <label>Gear Notes</label>
+      {{editor system.gearNotes target="system.gearNotes" button=true owner=owner editable=editable}}
+    </div>
+  </section>
+
+  {{!-- NOTES TAB --}}
+  <section class="tab notes" data-group="primary" data-tab="notes">
+    <div class="form-group full">
+      <label>Description</label>
+      {{editor system.description target="system.description" button=true owner=owner editable=editable}}
+    </div>
+    <div class="form-group full">
+      <label>Notes</label>
+      {{editor system.notes target="system.notes" button=true owner=owner editable=editable}}
+    </div>
+    {{#if isGM}}
+    <div class="form-group full">
+      <label>GM Notes</label>
+      {{editor system.gmNotes target="system.gmNotes" button=true owner=owner editable=editable}}
+    </div>
+    {{/if}}
+  </section>
+
+</div>

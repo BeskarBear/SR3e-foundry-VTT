@@ -1,0 +1,139 @@
+{{!-- Character Sheet — Shadowrun 3rd Edition --}}
+<div class="sr3-sheet character-sheet">
+
+  {{!-- HEADER --}}
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img">
+    <div class="header-fields">
+      <h1 class="charname">
+        <input type="text" name="name" value="{{actor.name}}" placeholder="Name"/>
+      </h1>
+      <div class="header-details">
+        <div class="form-group">
+          <label>Handle</label>
+          <input type="text" name="system.handle" value="{{system.handle}}" placeholder="Street name"/>
+        </div>
+        <div class="form-group">
+          <label>Archetype</label>
+          <input type="text" name="system.archetype" value="{{system.archetype}}" placeholder="Street Sam, Decker…"/>
+        </div>
+        <div class="form-group">
+          <label>Metatype</label>
+          <select name="system.metatype">
+            {{#each (array "human" "elf" "dwarf" "ork" "troll" "other") as |m|}}
+              <option value="{{m}}" {{#if (eq ../system.metatype m)}}selected{{/if}}>{{m}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="form-group inline">
+          <label>Nuyen</label>
+          <input type="number" name="system.nuyen" value="{{system.nuyen}}" min="0"/>
+        </div>
+      </div>
+    </div>
+
+    {{!-- Karma --}}
+    <div class="karma-panel">
+      <div class="karma-block">
+        <label>Karma Pool</label>
+        <div class="karma-values">
+          <input type="number" name="system.pools.karma.current" value="{{system.pools.karma.current}}" min="0" class="karma-current"/>
+          <span>/</span>
+          <input type="number" name="system.pools.karma.max" value="{{system.pools.karma.max}}" min="0" class="karma-max"/>
+        </div>
+      </div>
+      <div class="karma-block">
+        <label>Karma</label>
+        <div class="karma-values">
+          <input type="number" name="system.karma.current" value="{{system.karma.current}}" min="0"/>
+          <span>/</span>
+          <input type="number" name="system.karma.total" value="{{system.karma.total}}" min="0"/>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{!-- TABS --}}
+  <nav class="sheet-tabs" data-group="primary">
+    <a class="item" data-tab="core">Core</a>
+    <a class="item" data-tab="skills">Skills</a>
+    <a class="item" data-tab="gear">Gear</a>
+    {{#if isAwakened}}<a class="item" data-tab="magic">Magic</a>{{/if}}
+    <a class="item" data-tab="matrix">Matrix</a>
+    <a class="item" data-tab="bio">Bio</a>
+  </nav>
+
+  {{!-- TAB: CORE --}}
+  <section class="tab core" data-group="primary" data-tab="core">
+    {{> "systems/sr3/templates/actor/partials/attributes.hbs"}}
+    {{> "systems/sr3/templates/actor/partials/damage-track.hbs"}}
+    {{> "systems/sr3/templates/actor/partials/pools.hbs"}}
+  </section>
+
+  {{!-- TAB: SKILLS --}}
+  <section class="tab skills" data-group="primary" data-tab="skills">
+    {{> "systems/sr3/templates/actor/partials/skills-list.hbs"}}
+  </section>
+
+  {{!-- TAB: GEAR --}}
+  <section class="tab gear" data-group="primary" data-tab="gear">
+    {{> "systems/sr3/templates/actor/partials/gear-list.hbs"}}
+  </section>
+
+  {{!-- TAB: MAGIC --}}
+  {{#if isAwakened}}
+  <section class="tab magic" data-group="primary" data-tab="magic">
+    {{> "systems/sr3/templates/actor/partials/magic-panel.hbs"}}
+  </section>
+  {{/if}}
+
+  {{!-- TAB: MATRIX --}}
+  <section class="tab matrix" data-group="primary" data-tab="matrix">
+    {{> "systems/sr3/templates/actor/partials/matrix-panel.hbs"}}
+  </section>
+
+  {{!-- TAB: BIO --}}
+  <section class="tab bio" data-group="primary" data-tab="bio">
+    <div class="bio-grid">
+      <div class="form-group">
+        <label>Gender</label>
+        <input type="text" name="system.gender" value="{{system.gender}}"/>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="text" name="system.age" value="{{system.age}}"/>
+      </div>
+      <div class="form-group">
+        <label>Height</label>
+        <input type="text" name="system.height" value="{{system.height}}"/>
+      </div>
+      <div class="form-group">
+        <label>Weight</label>
+        <input type="text" name="system.weight" value="{{system.weight}}"/>
+      </div>
+      <div class="form-group">
+        <label>Street Rep</label>
+        <input type="number" name="system.reputation.street" value="{{system.reputation.street}}" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Notoriety</label>
+        <input type="number" name="system.reputation.notoriety" value="{{system.reputation.notoriety}}" min="0"/>
+      </div>
+    </div>
+    <div class="form-group full">
+      <label>Background</label>
+      {{editor system.background target="system.background" button=true owner=owner editable=editable}}
+    </div>
+    <div class="form-group full">
+      <label>Notes</label>
+      {{editor system.notes target="system.notes" button=true owner=owner editable=editable}}
+    </div>
+    {{#if isGM}}
+    <div class="form-group full">
+      <label>GM Notes</label>
+      {{editor system.gmNotes target="system.gmNotes" button=true owner=owner editable=editable}}
+    </div>
+    {{/if}}
+  </section>
+
+</div>

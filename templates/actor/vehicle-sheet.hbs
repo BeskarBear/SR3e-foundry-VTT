@@ -1,0 +1,90 @@
+{{!-- Vehicle / Drone Sheet — SR3 --}}
+<div class="sr3-sheet vehicle-sheet {{#if isDrone}}drone{{/if}}">
+
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img">
+    <div class="header-fields">
+      <h1><input type="text" name="name" value="{{actor.name}}"/></h1>
+      <div class="vehicle-meta">
+        <div class="form-group">
+          <label>Type</label>
+          <select name="system.vehicleType">
+            {{#each (array "groundcraft" "aircraft" "watercraft" "drone" "riggedSuit" "other") as |t|}}
+            <option value="{{t}}" {{#if (eq ../system.vehicleType t)}}selected{{/if}}>{{t}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Make / Model</label>
+          <input type="text" name="system.make"  value="{{system.make}}"  placeholder="Make"/>
+          <input type="text" name="system.model" value="{{system.model}}" placeholder="Model"/>
+        </div>
+      </div>
+    </div>
+    <div class="damage-compact">
+      <span class="damage-level-badge">{{damageLevel}}</span>
+      <span>{{system.damage.boxes}} / 10 boxes</span>
+      <button type="button" data-action="take-damage">+1 Dmg</button>
+      <button type="button" data-action="repair">Repair</button>
+    </div>
+  </header>
+
+  <div class="vehicle-stats-grid">
+    {{#each (array "handling" "speed" "accel" "body" "armor" "sensor" "pilot" "sig") as |stat|}}
+    <div class="stat-cell">
+      <label>{{stat}}</label>
+      <input type="number" name="system.stats.{{stat}}"
+             value="{{lookup ../system.stats stat}}"
+             min="0"/>
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- Drone extras --}}
+  {{#if isDrone}}
+  <div class="drone-panel">
+    <h4>Drone Settings</h4>
+    <div class="form-group">
+      <label>Autonomous Mode</label>
+      <input type="checkbox" name="system.drone.autonomousMode" {{#if system.drone.autonomousMode}}checked{{/if}}/>
+    </div>
+    <div class="form-group">
+      <label>Rigging TN</label>
+      <input type="number" name="system.drone.riggingTN" value="{{system.drone.riggingTN}}" min="2"/>
+    </div>
+  </div>
+  {{/if}}
+
+  <div class="pilot-panel">
+    <h4>Pilot / Rigger</h4>
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="system.pilot.name" value="{{system.pilot.name}}"/>
+    </div>
+    <div class="form-group">
+      <label>Rigged In</label>
+      <input type="checkbox" name="system.pilot.rigged" {{#if system.pilot.rigged}}checked{{/if}}/>
+    </div>
+  </div>
+
+  <div class="vehicle-weapons">
+    <h4>Mounted Weapons</h4>
+    {{#each system.weapons as |w idx|}}
+    <div class="weapon-row">
+      <input type="text"   name="system.weapons.{{idx}}.name"       value="{{w.name}}" placeholder="Weapon name"/>
+      <input type="text"   name="system.weapons.{{idx}}.damageCode"  value="{{w.damageCode}}" placeholder="8M" class="damage-code"/>
+      <select name="system.weapons.{{idx}}.mountType">
+        {{#each (array "fixed" "turret" "pintle" "remote") as |mt|}}
+        <option value="{{mt}}" {{#if (eq ../w.mountType mt)}}selected{{/if}}>{{mt}}</option>
+        {{/each}}
+      </select>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="form-group full">
+    <label>Notes</label>
+    {{editor system.notes target="system.notes" button=true owner=owner editable=editable}}
+  </div>
+
+</div>

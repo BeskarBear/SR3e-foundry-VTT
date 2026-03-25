@@ -1,0 +1,32 @@
+{{!-- SR3 Fire Mode Dialog --}}
+<div class="sr3-dialog-body fire-mode-dialog">
+
+  <div class="weapon-status">
+    <span class="ammo-label">Ammo:</span>
+    <span class="ammo-count">{{currentAmmo}}/{{maxAmmo}}</span>
+    <span class="ammo-type">({{ammoType}})</span>
+    {{#if recoilPenalty}}
+    <span class="recoil-note">Recoil: +{{recoilPenalty}} TN</span>
+    {{/if}}
+  </div>
+
+  <div class="fire-modes">
+    {{#each options}}
+    <button class="fire-mode-btn{{#if disabled}} disabled{{/if}}"
+            data-mode="{{key}}"
+            {{#if disabled}}disabled{{/if}}
+            title="{{#if reason}}{{reason}}{{else}}{{label}} — {{dmgStr}}, {{rounds}} rnd{{#if (gt rounds 1)}}s{{/if}}{{/if}}">
+      <div class="mode-header">
+        <span class="mode-label">{{label}}</span>
+        <span class="mode-damage sr3-neon">{{dmgStr}}</span>
+      </div>
+      <div class="mode-meta">
+        <span class="mode-rounds">{{rounds}} rnd{{#if (gt rounds 1)}}s{{/if}}</span>
+        {{#if powerMod}}<span class="mode-power-mod">+{{powerMod}} Power</span>{{/if}}
+      </div>
+      {{#if reason}}<div class="mode-blocked-note">{{reason}}</div>{{/if}}
+    </button>
+    {{/each}}
+  </div>
+
+</div>

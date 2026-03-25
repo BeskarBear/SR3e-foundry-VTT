@@ -1,0 +1,67 @@
+{{!-- SR3 Priority Character Creation Wizard --}}
+<div class="sr3-dialog-body character-wizard">
+
+  <p class="wizard-intro">
+    Assign one priority (A–E) to each of the five categories.
+    Each priority may only be used once.
+  </p>
+
+  {{!-- Priority assignment rows --}}
+  <table class="priority-assignment-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each categories}}
+      <tr class="priority-row">
+        <td class="category-label">{{lookup ../categoryLabels this}}</td>
+        <td class="priority-select-cell">
+          <select class="priority-select" data-category="{{this}}">
+            <option value="">— Select —</option>
+            {{#each ../priorities}}
+            <option value="{{this}}">{{this}}</option>
+            {{/each}}
+          </select>
+        </td>
+        <td class="priority-result-cell">
+          <span class="priority-result" data-category="{{this}}" style="display:none;"></span>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  {{!-- Quick-reference table --}}
+  <details class="priority-reference">
+    <summary>Priority Reference Table</summary>
+    <table class="reference-table">
+      <thead>
+        <tr>
+          <th>Pri</th>
+          <th>Metatype</th>
+          <th>Attr</th>
+          <th>Magic</th>
+          <th>Skills</th>
+          <th>Resources</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each priorities}}
+        <tr>
+          <td class="ref-priority sr3-neon"><strong>{{this}}</strong></td>
+          <td>{{lookup (lookup ../table.metatype   this) "pts"}} pts</td>
+          <td>{{lookup (lookup ../table.attributes this) "pts"}}</td>
+          <td class="ref-magic">{{lookup (lookup ../table.magic this) "label"}}</td>
+          <td>{{lookup (lookup ../table.skills this) "pts"}}</td>
+          <td>{{lookup (lookup ../table.resources this) "label"}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </details>
+
+</div>

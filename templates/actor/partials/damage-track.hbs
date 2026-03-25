@@ -1,0 +1,62 @@
+{{!-- Damage Track — SR3 staged damage (L/M/S/D) --}}
+<div class="damage-track-panel">
+  <h3 class="section-label">Condition</h3>
+
+  {{#if derived.woundTNMod}}
+  <div class="wound-mod-notice">
+    ⚠ Wound TN modifier: +{{derived.woundTNMod}}
+  </div>
+  {{/if}}
+
+  <div class="damage-tracks">
+
+    {{!-- Physical --}}
+    <div class="damage-track">
+      <span class="track-label">Physical</span>
+      <div class="damage-levels">
+        {{#each (array "light" "moderate" "serious" "deadly") as |level|}}
+        <div class="damage-level-group">
+          <span class="level-label">{{level}}</span>
+          <div class="damage-boxes">
+            {{#times (if (eq level "deadly") 1 3)}}
+            <span class="sr3-damage-box {{#if (lt this (lookup (lookup ../../system.damage.physical level) 0))}}filled{{/if}}"
+                  data-track="physical" data-level="{{level}}" data-idx="{{this}}">
+            </span>
+            {{/times}}
+          </div>
+          <input type="number"
+                 name="system.damage.physical.{{level}}"
+                 value="{{lookup (lookup system.damage.physical level) 0}}"
+                 min="0" max="{{#if (eq level 'deadly')}}1{{else}}3{{/if}}"
+                 class="damage-input hidden"/>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- Stun --}}
+    <div class="damage-track">
+      <span class="track-label">Stun</span>
+      <div class="damage-levels">
+        {{#each (array "light" "moderate" "serious" "deadly") as |level|}}
+        <div class="damage-level-group">
+          <span class="level-label">{{level}}</span>
+          <div class="damage-boxes">
+            {{#times (if (eq level "deadly") 1 3)}}
+            <span class="sr3-damage-box"
+                  data-track="stun" data-level="{{level}}" data-idx="{{this}}">
+            </span>
+            {{/times}}
+          </div>
+          <input type="number"
+                 name="system.damage.stun.{{level}}"
+                 value="{{lookup (lookup system.damage.stun level) 0}}"
+                 min="0" max="{{#if (eq level 'deadly')}}1{{else}}3{{/if}}"
+                 class="damage-input hidden"/>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+
+  </div>
+</div>

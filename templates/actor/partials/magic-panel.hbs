@@ -1,0 +1,90 @@
+{{!-- Magic Panel — Awakened characters (SR3) --}}
+<div class="magic-panel">
+
+  <div class="awakened-header">
+    <div class="form-group">
+      <label>Tradition / Path</label>
+      <select name="system.awakened.type">
+        {{#each (array "none" "fullMage" "physicalAdept" "shaman" "aspectMage" "aspectShaman") as |t|}}
+        <option value="{{t}}" {{#if (eq ../system.awakened.type t)}}selected{{/if}}>{{t}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Totem / Mentor</label>
+      <input type="text" name="system.awakened.totem" value="{{system.awakened.totem}}" placeholder="Totem / Hermetic tradition…"/>
+    </div>
+    <div class="form-group">
+      <label>Effective Magic</label>
+      <span class="derived-value">{{derived.effectiveMagic}}</span>
+    </div>
+  </div>
+
+  {{!-- Adept Powers (physicalAdept only) --}}
+  {{#if isAdept}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Adept Powers</h4>
+      <div class="pp-tracker">
+        PP Spent:
+        <input type="number" name="system.awakened.powerPoints.spent"  value="{{system.awakened.powerPoints.spent}}" min="0" class="pp-spent"/>
+        /
+        <input type="number" name="system.awakened.powerPoints.total"  value="{{system.awakened.powerPoints.total}}" min="0" class="pp-total"/>
+      </div>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="adeptpower">+</button>
+    </div>
+    {{#each adeptPowers as |ap|}}
+    <div class="item-row" data-item-id="{{ap.id}}">
+      <img class="item-img" src="{{ap.img}}" alt="{{ap.name}}"/>
+      <span class="item-name">{{ap.name}}</span>
+      <span class="item-pp">{{ap.system.totalPP}} PP</span>
+      <span class="item-effect">{{ap.system.effect}}</span>
+      <button type="button" class="item-action-btn" data-action="item-edit" title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{!-- Spells (mage / shaman) --}}
+  {{#unless isAdept}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Spells</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="spell">+</button>
+    </div>
+    {{#each spells as |s|}}
+    <div class="item-row" data-item-id="{{s.id}}">
+      <img class="item-img" src="{{s.img}}" alt="{{s.name}}"/>
+      <span class="item-name">{{s.name}}</span>
+      <span class="item-category">{{s.system.category}}</span>
+      <span class="item-drain">Drain: {{s.system.drain}}</span>
+      <span class="item-force">F
+        <input type="number" name="" value="{{s.system.force}}" min="0" max="12" class="force-input"/>
+      </span>
+      <button type="button" class="item-action-btn" data-action="item-edit" title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+  {{/unless}}
+
+  {{!-- Edges & Flaws --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Edges &amp; Flaws</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="edgeflaw">+</button>
+    </div>
+    {{#each edgeFlaws as |ef|}}
+    <div class="item-row" data-item-id="{{ef.id}}">
+      <span class="item-name {{ef.system.type}}">{{ef.name}}</span>
+      <span class="item-type badge-{{ef.system.type}}">{{ef.system.type}}</span>
+      <span class="item-karma">{{ef.system.totalKarma}} Karma</span>
+      <span class="item-effect">{{ef.system.effect}}</span>
+      <button type="button" class="item-action-btn" data-action="item-edit" title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+</div>

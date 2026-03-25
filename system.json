@@ -1,0 +1,67 @@
+{
+  "id": "sr3",
+  "title": "Shadowrun 3rd Edition",
+  "description": "An unofficial Foundry VTT game system for Shadowrun 3rd Edition (FanPro/FASA). Provides the TN-based dice engine, character sheets, actor/item types, and compendium structure. Compendium packs ship empty — users populate them from their own sourcebooks. Shadowrun is a registered trademark of The Topps Company, Inc. This project is not affiliated with or endorsed by Topps, Catalyst Game Labs, or Hasbro.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "authors": [{
+    "name": "beskarbear",
+    "url": "https://github.com/BeskarBear"
+  }],
+  "esmodules": ["module/sr3.mjs"],
+  "styles": ["styles/sr3.css"],
+  "languages": [{
+    "lang": "en",
+    "name": "English",
+    "path": "lang/en.json"
+  }],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "npc":       {},
+      "spirit":    {},
+      "vehicle":   {}
+    },
+    "Item": {
+      "weapon":    {},
+      "armor":     {},
+      "ammo":      {},
+      "spell":     {},
+      "adeptpower":{},
+      "cyberware": {},
+      "edgeflaw":  {},
+      "contact":   {},
+      "gear":      {},
+      "program":   {}
+    }
+  },
+  "packs": [
+    { "name": "sr3-weapons",                "label": "Weapons - SR3 Core",              "path": "packs/sr3-weapons",                "type": "Item", "system": "sr3" },
+    { "name": "sr3-ammo",                   "label": "Ammunition - SR3 Core",           "path": "packs/sr3-ammo",                   "type": "Item", "system": "sr3" },
+    { "name": "sr3-armor",                  "label": "Armor - SR3 Core",                "path": "packs/sr3-armor",                  "type": "Item", "system": "sr3" },
+    { "name": "sr3-spells",                 "label": "Spells - SR3 Core",               "path": "packs/sr3-spells",                 "type": "Item", "system": "sr3" },
+    { "name": "sr3-adeptpowers",            "label": "Adept Powers - SR3 Core",         "path": "packs/sr3-adeptpowers",            "type": "Item", "system": "sr3" },
+    { "name": "sr3-cyberware",              "label": "Cyberware - SR3 Core",            "path": "packs/sr3-cyberware",              "type": "Item", "system": "sr3" },
+    { "name": "sr3-gear",                   "label": "Gear - SR3 Core",                 "path": "packs/sr3-gear",                   "type": "Item", "system": "sr3" },
+    { "name": "sr3-programs",               "label": "Programs - SR3 Core",             "path": "packs/sr3-programs",               "type": "Item", "system": "sr3" },
+    { "name": "sr3-edgeflaws",              "label": "Edges & Flaws - SR3 Core",        "path": "packs/sr3-edgeflaws",              "type": "Item", "system": "sr3" },
+    { "name": "sr3-contacts",               "label": "Contacts - SR3 Core",             "path": "packs/sr3-contacts",               "type": "Item", "system": "sr3" },
+    { "name": "sr3-weapons-canncompanion",  "label": "Weapons - Cannon Companion",      "path": "packs/sr3-weapons-canncompanion",  "type": "Item", "system": "sr3" },
+    { "name": "sr3-armor-canncompanion",    "label": "Armor - Cannon Companion",        "path": "packs/sr3-armor-canncompanion",    "type": "Item", "system": "sr3" },
+    { "name": "sr3-ammo-canncompanion",     "label": "Ammunition - Cannon Companion",   "path": "packs/sr3-ammo-canncompanion",     "type": "Item", "system": "sr3" },
+    { "name": "sr3-gear-canncompanion",     "label": "Gear - Cannon Companion",         "path": "packs/sr3-gear-canncompanion",     "type": "Item", "system": "sr3" },
+    { "name": "sr3-cyberware-manmachine",   "label": "Cyberware - Man & Machine",       "path": "packs/sr3-cyberware-manmachine",   "type": "Item", "system": "sr3" },
+    { "name": "sr3-gear-manmachine",        "label": "Gear - Man & Machine",            "path": "packs/sr3-gear-manmachine",        "type": "Item", "system": "sr3" },
+    { "name": "sr3-spells-magicshadows",    "label": "Spells - Magic in the Shadows",   "path": "packs/sr3-spells-magicshadows",    "type": "Item", "system": "sr3" },
+    { "name": "sr3-gear-magicshadows",      "label": "Gear - Magic in the Shadows",     "path": "packs/sr3-gear-magicshadows",      "type": "Item", "system": "sr3" },
+    { "name": "sr3-gear-rigger3",           "label": "Gear - Rigger 3 Revised",         "path": "packs/sr3-gear-rigger3",           "type": "Item", "system": "sr3" },
+    { "name": "sr3-programs-matrix",        "label": "Programs - Matrix",               "path": "packs/sr3-programs-matrix",        "type": "Item", "system": "sr3" }
+  ],
+  "socket": false,
+  "url": "https://github.com/BeskarBear/SR3e-foundry-VTT",
+  "manifest": "https://raw.githubusercontent.com/BeskarBear/SR3e-foundry-VTT/main/system.json",
+  "download": "https://github.com/BeskarBear/SR3e-foundry-VTT/releases/download/0.1.0/sr3.zip"
+}

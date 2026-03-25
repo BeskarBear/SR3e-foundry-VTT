@@ -1,0 +1,1095 @@
+/* ============================================================================
+   SR3 Foundry VTT System Stylesheet
+   Shadowrun 3rd Edition (FanPro)
+   Aesthetic: neon-on-dark, gritty cyberpunk — amber/gold accent (SR3 era feel)
+   ============================================================================ */
+
+/* ── VARIABLES ────────────────────────────────────────────────────────────── */
+:root {
+  --sr3-bg-dark:      #0d0d0f;
+  --sr3-bg:           #181818;
+  --sr3-bg-mid:       #222226;
+  --sr3-bg-light:     #2c2c30;
+  --sr3-border:       #38383e;
+  --sr3-neon:         #d4a000;       /* Amber neon — SR3 era */
+  --sr3-neon-dim:     #7a5c00;
+  --sr3-red:          #e03030;       /* Physical damage */
+  --sr3-orange:       #d06020;       /* Stun / warning */
+  --sr3-green:        #40a860;       /* Success */
+  --sr3-text:         #d0cec8;
+  --sr3-text-muted:   #7a7870;
+  --sr3-text-label:   #9090a0;
+  --sr3-font-mono:    "Share Tech Mono", "Consolas", monospace;
+  --sr3-font-body:    "Rajdhani", "Segoe UI", sans-serif;
+  --sr3-radius:       3px;
+}
+
+/* ── SHEET CHROME ─────────────────────────────────────────────────────────── */
+.sr3-sheet {
+  font-family:    var(--sr3-font-body);
+  font-size:      13px;
+  color:          var(--sr3-text);
+  background:     var(--sr3-bg);
+  border:         1px solid var(--sr3-border);
+  overflow-y:     auto;
+}
+
+.sr3-sheet input,
+.sr3-sheet select,
+.sr3-sheet textarea {
+  background:    var(--sr3-bg-mid);
+  border:        1px solid var(--sr3-border);
+  color:         var(--sr3-text);
+  border-radius: var(--sr3-radius);
+  padding:       2px 4px;
+}
+
+.sr3-sheet select option {
+  background: var(--sr3-bg-mid);
+  color:      var(--sr3-text);
+}
+
+.sr3-sheet input:focus,
+.sr3-sheet select:focus {
+  border-color: var(--sr3-neon);
+  outline:      none;
+  box-shadow:   0 0 4px var(--sr3-neon-dim);
+}
+
+/* ── SHEET HEADER ─────────────────────────────────────────────────────────── */
+.sr3-sheet .sheet-header {
+  display:          flex;
+  align-items:      flex-start;
+  gap:              10px;
+  padding:          8px;
+  background:       var(--sr3-bg-dark);
+  border-bottom:    2px solid var(--sr3-neon);
+  margin-bottom:    4px;
+}
+
+.sr3-sheet .profile-img {
+  width:         80px;
+  height:        80px;
+  object-fit:    cover;
+  border:        2px solid var(--sr3-neon-dim);
+  border-radius: var(--sr3-radius);
+  cursor:        pointer;
+  flex-shrink:   0;
+}
+
+.sr3-sheet .header-fields {
+  flex: 1;
+}
+
+.sr3-sheet .charname input,
+.sr3-sheet h1 input {
+  font-size:   1.4em;
+  font-family: var(--sr3-font-mono);
+  color:       var(--sr3-neon);
+  background:  transparent;
+  border:      none;
+  border-bottom: 1px solid var(--sr3-border);
+  width:       100%;
+  padding:     2px 0;
+}
+
+.sr3-sheet .header-details {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       6px;
+  margin-top: 4px;
+}
+
+/* ── TABS ─────────────────────────────────────────────────────────────────── */
+.sr3-sheet .sheet-tabs {
+  display:       flex;
+  gap:           2px;
+  padding:       4px 8px 0;
+  border-bottom: 1px solid var(--sr3-border);
+  background:    var(--sr3-bg-dark);
+}
+
+.sr3-sheet .sheet-tabs .item {
+  padding:         4px 12px;
+  border:          1px solid transparent;
+  border-bottom:   none;
+  border-radius:   var(--sr3-radius) var(--sr3-radius) 0 0;
+  cursor:          pointer;
+  color:           var(--sr3-text-muted);
+  text-transform:  uppercase;
+  font-size:       11px;
+  letter-spacing:  0.05em;
+  font-family:     var(--sr3-font-mono);
+}
+
+.sr3-sheet .sheet-tabs .item:hover {
+  color:           var(--sr3-neon);
+  border-color:    var(--sr3-neon-dim);
+}
+
+.sr3-sheet .sheet-tabs .item.active {
+  color:           var(--sr3-neon);
+  border-color:    var(--sr3-neon);
+  background:      var(--sr3-bg);
+}
+
+/* ── FORM GROUPS ─────────────────────────────────────────────────────────── */
+.sr3-sheet .form-group {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.sr3-sheet .form-group.full {
+  flex-direction: column;
+  align-items:    flex-start;
+  margin-top:     6px;
+}
+
+.sr3-sheet .form-group label {
+  color:       var(--sr3-text-label);
+  font-size:   11px;
+  white-space: nowrap;
+  min-width:   60px;
+}
+
+.sr3-sheet .form-group.inline {
+  gap: 4px;
+}
+
+.sr3-sheet .section-label {
+  font-family:    var(--sr3-font-mono);
+  font-size:      11px;
+  color:          var(--sr3-neon);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom:  1px solid var(--sr3-neon-dim);
+  margin:         6px 0 4px;
+  padding-bottom: 2px;
+}
+
+/* ── ATTRIBUTES ───────────────────────────────────────────────────────────── */
+.attributes-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   4px 8px;
+  padding:               4px 8px;
+}
+
+.attribute-row {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.attr-label {
+  font-family:    var(--sr3-font-mono);
+  font-size:      11px;
+  text-transform: uppercase;
+  color:          var(--sr3-text-label);
+  min-width:      80px;
+}
+
+.attr-base, .attr-aug {
+  width: 36px;
+  text-align: center;
+}
+
+.attr-aug-sep {
+  color: var(--sr3-text-muted);
+}
+
+.attr-total {
+  color:       var(--sr3-neon);
+  font-family: var(--sr3-font-mono);
+  font-weight: bold;
+  min-width:   40px;
+}
+
+.attr-derived-note {
+  font-size: 10px;
+  color:     var(--sr3-text-muted);
+}
+
+.essence-val {
+  color: var(--sr3-orange);
+}
+
+.initiative-row {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+  padding:     4px 8px;
+  font-family: var(--sr3-font-mono);
+  font-size:   12px;
+  color:       var(--sr3-text-muted);
+}
+
+.init-dice {
+  width:      36px;
+  text-align: center;
+}
+
+/* ── DAMAGE TRACK ─────────────────────────────────────────────────────────── */
+.damage-track-panel {
+  padding: 4px 8px;
+}
+
+.damage-tracks {
+  display: flex;
+  gap:     12px;
+}
+
+.damage-track {
+  flex: 1;
+}
+
+.track-label {
+  font-family: var(--sr3-font-mono);
+  font-size:   11px;
+  color:       var(--sr3-text-label);
+  display:     block;
+  margin-bottom: 4px;
+}
+
+.damage-levels {
+  display: flex;
+  gap:     4px;
+}
+
+.damage-level-group {
+  text-align: center;
+}
+
+.level-label {
+  font-size:      9px;
+  text-transform: uppercase;
+  color:          var(--sr3-text-muted);
+  display:        block;
+}
+
+.damage-boxes {
+  display: flex;
+  gap:     2px;
+}
+
+.sr3-damage-box {
+  width:         12px;
+  height:        12px;
+  border:        1px solid var(--sr3-border);
+  background:    var(--sr3-bg-mid);
+  border-radius: 2px;
+  cursor:        pointer;
+}
+
+.sr3-damage-box.filled {
+  background: var(--sr3-red);
+  border-color: var(--sr3-red);
+}
+
+.damage-input.hidden { display: none; }
+
+.wound-mod-notice {
+  color:      var(--sr3-red);
+  font-size:  12px;
+  font-family: var(--sr3-font-mono);
+  margin-bottom: 4px;
+}
+
+/* ── DICE POOLS ───────────────────────────────────────────────────────────── */
+.pools-panel {
+  padding: 4px 8px;
+}
+
+.pools-grid {
+  display:               grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:                   6px 12px;
+}
+
+.pool-block {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+}
+
+.pool-label {
+  font-size:   11px;
+  color:       var(--sr3-text-label);
+  font-family: var(--sr3-font-mono);
+  min-width:   90px;
+}
+
+.pool-formula {
+  font-size: 10px;
+  color:     var(--sr3-text-muted);
+}
+
+.pool-values {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.pool-current { width: 36px; text-align: center; }
+.pool-max     { color: var(--sr3-text-muted); min-width: 24px; }
+.pool-max-input { width: 36px; text-align: center; }
+
+.pool-reset-btn {
+  background: transparent;
+  border:     none;
+  color:      var(--sr3-neon-dim);
+  cursor:     pointer;
+  font-size:  14px;
+  padding:    0 2px;
+}
+
+.pool-reset-btn:hover { color: var(--sr3-neon); }
+
+/* ── SKILLS LIST ─────────────────────────────────────────────────────────── */
+.skills-panel {
+  padding: 4px 8px;
+}
+
+.skills-columns {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   0 12px;
+}
+
+.skill-group-label {
+  font-family:    var(--sr3-font-mono);
+  font-size:      10px;
+  text-transform: uppercase;
+  color:          var(--sr3-neon);
+  border-bottom:  1px solid var(--sr3-neon-dim);
+  margin:         4px 0 2px;
+}
+
+.skill-row {
+  display:     flex;
+  align-items: center;
+  gap:         3px;
+  padding:     1px 0;
+  border-bottom: 1px solid var(--sr3-bg-light);
+}
+
+.skill-name {
+  font-size:  11px;
+  color:      var(--sr3-text-muted);
+  flex:       1;
+  overflow:   hidden;
+  white-space: nowrap;
+}
+
+.skill-val {
+  width:      32px;
+  text-align: center;
+  font-family: var(--sr3-font-mono);
+  font-size:  12px;
+  color:      var(--sr3-text);
+}
+
+.skill-spec {
+  width:    70px;
+  font-size: 10px;
+  color:    var(--sr3-text-muted);
+}
+
+.skill-roll-btn {
+  background: transparent;
+  border:     none;
+  color:      var(--sr3-neon-dim);
+  cursor:     pointer;
+  font-size:  13px;
+  padding:    0 2px;
+}
+
+.skill-roll-btn:hover { color: var(--sr3-neon); }
+
+/* ── ITEM SECTIONS ────────────────────────────────────────────────────────── */
+.item-section {
+  margin-bottom: 8px;
+}
+
+.item-section-header {
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  padding:       2px 0;
+  border-bottom: 1px solid var(--sr3-neon-dim);
+  margin-bottom: 4px;
+}
+
+.item-section-header h4 {
+  font-family:    var(--sr3-font-mono);
+  font-size:      11px;
+  color:          var(--sr3-neon);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin:         0;
+  flex:           1;
+}
+
+.item-create-btn {
+  background: transparent;
+  border:     1px solid var(--sr3-neon-dim);
+  color:      var(--sr3-neon);
+  border-radius: 2px;
+  cursor:     pointer;
+  padding:    1px 6px;
+  font-size:  14px;
+  line-height: 1;
+}
+
+.item-create-btn:hover {
+  background: var(--sr3-neon-dim);
+}
+
+.item-row {
+  display:       flex;
+  align-items:   center;
+  gap:           6px;
+  padding:       2px 4px;
+  border-bottom: 1px solid var(--sr3-bg-light);
+}
+
+.item-row:hover {
+  background: var(--sr3-bg-light);
+}
+
+.item-img {
+  width:         20px;
+  height:        20px;
+  object-fit:    cover;
+  border-radius: 2px;
+  flex-shrink:   0;
+}
+
+.item-name {
+  flex:       1;
+  font-size:  12px;
+  overflow:   hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-damage, .item-armor, .item-ess, .item-grade,
+.item-qty, .item-rating, .item-mode, .item-ammo,
+.item-type, .item-pp, .item-karma, .item-effect,
+.item-contact-rating, .item-contact-role, .item-category,
+.item-drain, .item-force, .item-active {
+  font-size:   10px;
+  color:       var(--sr3-text-muted);
+  font-family: var(--sr3-font-mono);
+  white-space: nowrap;
+}
+
+.item-damage { color: var(--sr3-red); }
+.item-armor  { color: var(--sr3-orange); }
+.item-ess    { color: var(--sr3-neon); }
+
+.item-action-btn {
+  background: transparent;
+  border:     none;
+  color:      var(--sr3-text-muted);
+  cursor:     pointer;
+  padding:    1px 3px;
+  font-size:  12px;
+}
+
+.item-action-btn:hover        { color: var(--sr3-text); }
+.item-action-btn.delete:hover { color: var(--sr3-red); }
+
+/* ── KARMA PANEL ─────────────────────────────────────────────────────────── */
+.karma-panel {
+  display:     flex;
+  flex-direction: column;
+  gap:         4px;
+  padding:     4px 8px;
+  background:  var(--sr3-bg-mid);
+  border-left: 2px solid var(--sr3-neon);
+  min-width:   110px;
+}
+
+.karma-block label {
+  font-family: var(--sr3-font-mono);
+  font-size:   10px;
+  color:       var(--sr3-neon);
+  text-transform: uppercase;
+  display:     block;
+}
+
+.karma-values {
+  display:     flex;
+  align-items: center;
+  gap:         3px;
+}
+
+.karma-current, .karma-max {
+  width:      36px;
+  text-align: center;
+  font-family: var(--sr3-font-mono);
+}
+
+/* ── DICE ROLL MESSAGES ───────────────────────────────────────────────────── */
+.sr3-roll-result {
+  background:    var(--sr3-bg-dark);
+  border:        1px solid var(--sr3-border);
+  border-radius: var(--sr3-radius);
+  padding:       8px;
+  font-family:   var(--sr3-font-body);
+  margin:        2px 0;
+}
+
+.sr3-roll-result.success      { border-color: var(--sr3-green); }
+.sr3-roll-result.failure      { border-color: var(--sr3-text-muted); }
+.sr3-roll-result.botch        { border-color: var(--sr3-red); }
+
+.sr3-roll-header {
+  font-size:     13px;
+  margin-bottom: 4px;
+  color:         var(--sr3-neon);
+}
+
+.sr3-pool-label {
+  font-size:  11px;
+  color:      var(--sr3-text-muted);
+  margin-bottom: 4px;
+  font-family: var(--sr3-font-mono);
+}
+
+.sr3-dice-tray {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       3px;
+  margin:    4px 0;
+}
+
+.sr3-die {
+  display:       inline-block;
+  min-width:     24px;
+  padding:       2px 4px;
+  text-align:    center;
+  font-family:   var(--sr3-font-mono);
+  font-size:     12px;
+  border:        1px solid var(--sr3-border);
+  border-radius: 3px;
+  background:    var(--sr3-bg-mid);
+}
+
+.sr3-die.die-hit   { background: var(--sr3-green);  border-color: var(--sr3-green);  color: #fff; }
+.sr3-die.die-miss  { background: var(--sr3-bg-mid); border-color: var(--sr3-border); color: var(--sr3-text-muted); }
+.sr3-die.die-one   { background: var(--sr3-red);    border-color: var(--sr3-red);    color: #fff; }
+.sr3-die.die-six   { border-color: var(--sr3-neon); min-width: auto; }
+
+.sr3-result-label {
+  font-family:   var(--sr3-font-mono);
+  font-size:     13px;
+  font-weight:   bold;
+  margin-top:    4px;
+}
+
+.sr3-roll-result.success .sr3-result-label   { color: var(--sr3-green); }
+.sr3-roll-result.failure .sr3-result-label   { color: var(--sr3-text-muted); }
+.sr3-roll-result.botch   .sr3-result-label   { color: var(--sr3-red); }
+
+.sr3-net-successes {
+  font-size: 11px;
+  color:     var(--sr3-text-muted);
+  font-family: var(--sr3-font-mono);
+}
+
+/* ── NPC SHEET ────────────────────────────────────────────────────────────── */
+.npc-attr-grid {
+  display:               grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap:                   4px 8px;
+  padding:               4px 8px;
+}
+
+.attr-cell {
+  display:     flex;
+  flex-direction: column;
+  align-items: center;
+  gap:         2px;
+}
+
+.attr-cell label {
+  font-size:  9px;
+  color:      var(--sr3-text-label);
+  text-transform: uppercase;
+  font-family: var(--sr3-font-mono);
+}
+
+.attr-cell input {
+  width:      40px;
+  text-align: center;
+  font-family: var(--sr3-font-mono);
+}
+
+.attr-cell.derived span {
+  font-family: var(--sr3-font-mono);
+  font-size:   15px;
+  color:       var(--sr3-neon);
+}
+
+.npc-derived {
+  display:   flex;
+  gap:       12px;
+  padding:   4px 8px;
+  font-size: 11px;
+  color:     var(--sr3-text-muted);
+  font-family: var(--sr3-font-mono);
+}
+
+.npc-damage-grid {
+  display:               grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:                   6px 12px;
+  padding:               4px 8px;
+}
+
+.damage-track-block h5 {
+  font-family:    var(--sr3-font-mono);
+  font-size:      11px;
+  color:          var(--sr3-neon);
+  text-transform: uppercase;
+  margin:         0 0 4px;
+}
+
+/* ── SPIRIT SHEET ─────────────────────────────────────────────────────────── */
+.spirit-header {
+  flex-wrap: wrap;
+}
+
+.spirit-meta {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       6px;
+  margin-top: 4px;
+}
+
+.spirit-attrs-grid {
+  display:               grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap:                   4px 8px;
+  padding:               8px;
+}
+
+.spirit-damage {
+  padding:     4px 8px;
+  display:     flex;
+  gap:         8px;
+  flex-wrap:   wrap;
+}
+
+.spirit-powers {
+  padding: 4px 8px;
+}
+
+.power-row {
+  display: flex;
+  gap:     6px;
+  margin-bottom: 3px;
+}
+
+/* ── VEHICLE SHEET ────────────────────────────────────────────────────────── */
+.vehicle-stats-grid {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:                   4px 8px;
+  padding:               8px;
+}
+
+.stat-cell {
+  display:     flex;
+  flex-direction: column;
+  align-items: center;
+  gap:         2px;
+}
+
+.stat-cell label {
+  font-size:      10px;
+  color:          var(--sr3-text-label);
+  text-transform: uppercase;
+  font-family:    var(--sr3-font-mono);
+}
+
+.stat-cell input {
+  width:      40px;
+  text-align: center;
+  font-family: var(--sr3-font-mono);
+}
+
+.damage-compact {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  padding:     4px 8px;
+  font-family: var(--sr3-font-mono);
+  font-size:   13px;
+}
+
+.damage-level-badge {
+  font-size:   18px;
+  font-weight: bold;
+  color:       var(--sr3-red);
+}
+
+.drone-panel, .pilot-panel, .vehicle-weapons {
+  padding: 4px 8px;
+  border-top: 1px solid var(--sr3-border);
+  margin-top: 4px;
+}
+
+.drone-panel h4, .pilot-panel h4, .vehicle-weapons h4 {
+  font-family:    var(--sr3-font-mono);
+  font-size:      11px;
+  color:          var(--sr3-neon);
+  text-transform: uppercase;
+  margin:         0 0 4px;
+}
+
+.weapon-row {
+  display: flex;
+  gap:     6px;
+  margin-bottom: 3px;
+}
+
+.damage-code { width: 50px; text-align: center; }
+
+/* ── ITEM SHEET ───────────────────────────────────────────────────────────── */
+.item-header {
+  padding:       8px;
+  background:    var(--sr3-bg-dark);
+  border-bottom: 2px solid var(--sr3-neon);
+  margin-bottom: 4px;
+}
+
+.item-type-badge {
+  font-family:    var(--sr3-font-mono);
+  font-size:      10px;
+  color:          var(--sr3-neon);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.item-body {
+  padding: 8px;
+}
+
+.item-fields {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   4px 10px;
+  margin-bottom:         8px;
+}
+
+.derived-value {
+  font-family: var(--sr3-font-mono);
+  color:       var(--sr3-neon);
+  font-size:   13px;
+}
+
+.description-group {
+  margin-top: 8px;
+}
+
+/* ── MATRIX PANEL ─────────────────────────────────────────────────────────── */
+.matrix-panel {
+  padding: 4px 8px;
+}
+
+.deck-stats {
+  background:    var(--sr3-bg-mid);
+  border:        1px solid var(--sr3-border);
+  border-radius: var(--sr3-radius);
+  padding:       6px;
+  margin-bottom: 8px;
+}
+
+.deck-stat-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   4px;
+  margin:                4px 0;
+}
+
+.deck-stat {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.deck-stat label {
+  font-family:    var(--sr3-font-mono);
+  font-size:      10px;
+  color:          var(--sr3-text-muted);
+  text-transform: uppercase;
+  min-width:      60px;
+}
+
+.deck-stat-val { width: 36px; text-align: center; }
+
+.hacking-pool-display {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  padding:     4px 0;
+  font-family: var(--sr3-font-mono);
+  font-size:   12px;
+  color:       var(--sr3-text-muted);
+  margin-bottom: 6px;
+}
+
+/* ── MAGIC PANEL ─────────────────────────────────────────────────────────── */
+.magic-panel { padding: 4px 8px; }
+
+.awakened-header {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sr3-border);
+}
+
+.pp-tracker {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+  font-size:   11px;
+  color:       var(--sr3-text-muted);
+  font-family: var(--sr3-font-mono);
+}
+
+.pp-spent, .pp-total { width: 36px; text-align: center; }
+
+.badge-edge { color: var(--sr3-neon); }
+.badge-flaw { color: var(--sr3-red); }
+
+.force-input { width: 32px; text-align: center; }
+
+/* ── PRIORITY GRID ────────────────────────────────────────────────────────── */
+.priorities-grid {
+  display:               grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap:                   4px;
+  padding:               4px 8px;
+  font-family:           var(--sr3-font-mono);
+}
+
+/* ── DIALOG SHARED BASE ───────────────────────────────────────────────────── */
+.sr3-dialog-body {
+  padding: 8px 12px;
+  color:   var(--sr3-text);
+}
+
+/* ── FIRE MODE DIALOG ─────────────────────────────────────────────────────── */
+.fire-mode-dialog .weapon-status {
+  display:       flex;
+  align-items:   center;
+  gap:           6px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sr3-border);
+  font-family:   var(--sr3-font-mono);
+  font-size:     12px;
+  color:         var(--sr3-text-muted);
+}
+
+.fire-mode-dialog .ammo-count { color: var(--sr3-neon); font-weight: bold; }
+.fire-mode-dialog .recoil-note { color: var(--sr3-red); margin-left: auto; }
+
+.fire-mode-dialog .fire-modes {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+}
+
+.fire-mode-dialog .fire-mode-btn {
+  display:          flex;
+  flex-direction:   column;
+  padding:          6px 10px;
+  background:       var(--sr3-bg-dark);
+  border:           1px solid var(--sr3-border);
+  border-radius:    3px;
+  cursor:           pointer;
+  text-align:       left;
+  color:            var(--sr3-text);
+  transition:       border-color 0.15s, background 0.15s;
+}
+
+.fire-mode-dialog .fire-mode-btn:not(.disabled):hover {
+  background:   rgba(212, 160, 0, 0.08);
+  border-color: var(--sr3-neon);
+}
+
+.fire-mode-dialog .fire-mode-btn.disabled {
+  opacity: 0.45;
+  cursor:  not-allowed;
+}
+
+.fire-mode-dialog .mode-header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+}
+
+.fire-mode-dialog .mode-label {
+  font-size:   13px;
+  font-weight: bold;
+}
+
+.fire-mode-dialog .mode-damage {
+  font-family: var(--sr3-font-mono);
+  font-size:   14px;
+  font-weight: bold;
+  color:       var(--sr3-neon);
+}
+
+.fire-mode-dialog .mode-meta {
+  display:   flex;
+  gap:       8px;
+  font-size: 11px;
+  color:     var(--sr3-text-muted);
+  font-family: var(--sr3-font-mono);
+}
+
+.fire-mode-dialog .mode-blocked-note {
+  font-size:  10px;
+  color:      var(--sr3-red);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* ── RELOAD DIALOG ────────────────────────────────────────────────────────── */
+.reload-dialog .current-status {
+  display:       flex;
+  gap:           6px;
+  align-items:   center;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sr3-border);
+  font-family:   var(--sr3-font-mono);
+  font-size:     12px;
+  color:         var(--sr3-text-muted);
+}
+
+.reload-dialog .loaded-count { color: var(--sr3-neon); font-weight: bold; }
+
+.reload-dialog .ammo-select-group {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+}
+
+.reload-dialog .ammo-select-group label {
+  font-size: 11px;
+  color:     var(--sr3-text-muted);
+}
+
+.reload-dialog .ammo-select {
+  background:   var(--sr3-bg-dark);
+  border:       1px solid var(--sr3-border);
+  color:        var(--sr3-text);
+  padding:      4px 6px;
+  border-radius: 3px;
+  font-size:    12px;
+}
+
+.reload-dialog .no-ammo-note {
+  font-size:  11px;
+  color:      var(--sr3-text-muted);
+  margin-top: 6px;
+}
+
+/* ── CHARACTER WIZARD DIALOG ─────────────────────────────────────────────── */
+.character-wizard-dialog .character-wizard { padding: 8px 4px; }
+
+.character-wizard .wizard-intro {
+  font-size:     12px;
+  color:         var(--sr3-text-muted);
+  margin-bottom: 10px;
+}
+
+.character-wizard .priority-assignment-table {
+  width:         100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.character-wizard .priority-assignment-table th {
+  font-size:     11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color:         var(--sr3-text-muted);
+  padding:       3px 6px;
+  border-bottom: 1px solid var(--sr3-border);
+  text-align:    left;
+}
+
+.character-wizard .priority-assignment-table td {
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+
+.character-wizard .category-label {
+  font-weight: bold;
+  font-size:   13px;
+  white-space: nowrap;
+}
+
+.character-wizard .priority-select {
+  background:    var(--sr3-bg-dark);
+  border:        1px solid var(--sr3-border);
+  color:         var(--sr3-text);
+  padding:       3px 6px;
+  border-radius: 3px;
+  font-family:   var(--sr3-font-mono);
+  font-size:     13px;
+}
+
+.character-wizard .priority-result {
+  font-size:  12px;
+  color:      var(--sr3-neon);
+  font-style: italic;
+}
+
+.character-wizard .priority-reference {
+  margin-top: 6px;
+}
+
+.character-wizard .priority-reference summary {
+  font-size:  11px;
+  color:      var(--sr3-text-muted);
+  cursor:     pointer;
+  padding:    3px 0;
+}
+
+.character-wizard .reference-table {
+  width:           100%;
+  border-collapse: collapse;
+  font-size:       11px;
+  margin-top:      6px;
+}
+
+.character-wizard .reference-table th {
+  font-size:      10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color:          var(--sr3-text-muted);
+  padding:        2px 4px;
+  border-bottom:  1px solid var(--sr3-border);
+  text-align:     left;
+}
+
+.character-wizard .reference-table td {
+  padding:      2px 4px;
+  color:        var(--sr3-text);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.character-wizard .ref-priority { color: var(--sr3-neon); }
+.character-wizard .ref-magic    { font-size: 10px; color: var(--sr3-text-muted); }

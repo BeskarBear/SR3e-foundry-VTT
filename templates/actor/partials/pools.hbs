@@ -1,0 +1,84 @@
+{{!-- Specialty Dice Pools — SR3 --}}
+<div class="pools-panel">
+  <h3 class="section-label">Dice Pools</h3>
+
+  <div class="pools-grid">
+
+    {{!-- Combat Pool --}}
+    <div class="pool-block">
+      <span class="pool-label">Combat Pool</span>
+      <span class="pool-formula">(QUI+INT+WIL)÷2</span>
+      <div class="pool-values">
+        <input type="number" name="system.pools.combat.current"
+               value="{{system.pools.combat.current}}"
+               min="0" class="pool-current"/>
+        <span>/</span>
+        <span class="pool-max">{{derived.combatPoolMax}}</span>
+        <button type="button" class="pool-reset-btn" data-action="reset-pool" data-pool="combat" title="Reset pool">↺</button>
+      </div>
+    </div>
+
+    {{!-- Karma Pool --}}
+    <div class="pool-block">
+      <span class="pool-label">Karma Pool</span>
+      <div class="pool-values">
+        <input type="number" name="system.pools.karma.current"
+               value="{{system.pools.karma.current}}"
+               min="0" class="pool-current"/>
+        <span>/</span>
+        <input type="number" name="system.pools.karma.max"
+               value="{{system.pools.karma.max}}"
+               min="0" class="pool-max-input"/>
+      </div>
+    </div>
+
+    {{!-- Spell Pool (Awakened) --}}
+    {{#if isAwakened}}
+    <div class="pool-block">
+      <span class="pool-label">Spell Pool</span>
+      <span class="pool-formula">(INT+WIL+MAG)÷3</span>
+      <div class="pool-values">
+        <input type="number" name="system.pools.spell.current"
+               value="{{system.pools.spell.current}}"
+               min="0" class="pool-current"/>
+        <span>/</span>
+        <span class="pool-max">{{derived.spellPoolMax}}</span>
+        <button type="button" class="pool-reset-btn" data-action="reset-pool" data-pool="spell" title="Reset pool">↺</button>
+      </div>
+    </div>
+    {{/if}}
+
+    {{!-- Hacking Pool --}}
+    {{#if system.matrix.mpcp}}
+    <div class="pool-block">
+      <span class="pool-label">Hacking Pool</span>
+      <span class="pool-formula">(INT+MPCP)÷3</span>
+      <div class="pool-values">
+        <input type="number" name="system.pools.hacking.current"
+               value="{{system.pools.hacking.current}}"
+               min="0" class="pool-current"/>
+        <span>/</span>
+        <span class="pool-max">{{derived.hackingPoolMax}}</span>
+        <button type="button" class="pool-reset-btn" data-action="reset-pool" data-pool="hacking" title="Reset pool">↺</button>
+      </div>
+    </div>
+    {{/if}}
+
+    {{!-- Astral Pool (Awakened) --}}
+    {{#if isAwakened}}
+    <div class="pool-block">
+      <span class="pool-label">Astral Pool</span>
+      <span class="pool-formula">(INT+CHA+WIL)÷2</span>
+      <div class="pool-values">
+        <input type="number" name="system.pools.astral.current"
+               value="{{system.pools.astral.current}}"
+               min="0" class="pool-current"/>
+        <span>/</span>
+        <span class="pool-max">{{derived.astralPoolMax}}</span>
+        <button type="button" class="pool-reset-btn" data-action="reset-pool" data-pool="astral" title="Reset pool">↺</button>
+      </div>
+    </div>
+    {{/if}}
+
+  </div>
+</div>

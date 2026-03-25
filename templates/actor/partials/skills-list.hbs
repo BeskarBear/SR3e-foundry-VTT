@@ -1,0 +1,94 @@
+{{!-- Skills — SR3 --}}
+<div class="skills-panel">
+
+  <div class="skills-columns">
+
+    {{!-- COMBAT SKILLS --}}
+    <div class="skill-group">
+      <h4 class="skill-group-label">Combat</h4>
+      {{#each (array "pistols" "smgs" "rifles" "shotguns" "assaultRifles" "sniperRifles" "heavyWeapons" "machineGuns" "blades" "clubs" "unarmedCombat" "throwingWeapons" "exoticRanged" "exoticMelee") as |sk|}}
+      <div class="skill-row">
+        <span class="skill-name">{{sk}}</span>
+        <input type="number" name="system.skills.{{sk}}.value"
+               value="{{lookup (lookup ../system.skills sk) 'value'}}"
+               min="0" max="12" class="skill-val"/>
+        <input type="text" name="system.skills.{{sk}}.specialization"
+               value="{{lookup (lookup ../system.skills sk) 'specialization'}}"
+               class="skill-spec" placeholder="spec"/>
+        <button type="button" class="skill-roll-btn"
+                data-action="roll-skill"
+                data-skill="{{sk}}"
+                data-attr="quickness"
+                title="Roll {{sk}}">⚄</button>
+      </div>
+      {{/each}}
+    </div>
+
+    {{!-- PHYSICAL / SOCIAL SKILLS --}}
+    <div class="skill-group">
+      <h4 class="skill-group-label">Physical / Social</h4>
+      {{#each (array "athletics" "stealth" "perception" "demolitions" "biotech" "electronics" "lockpicking" "survival" "etiquette" "negotiation" "con" "intimidation" "leadership" "forgery") as |sk|}}
+      <div class="skill-row">
+        <span class="skill-name">{{sk}}</span>
+        <input type="number" name="system.skills.{{sk}}.value"
+               value="{{lookup (lookup ../system.skills sk) 'value'}}"
+               min="0" max="12" class="skill-val"/>
+        <input type="text" name="system.skills.{{sk}}.specialization"
+               value="{{lookup (lookup ../system.skills sk) 'specialization'}}"
+               class="skill-spec" placeholder="spec"/>
+        <button type="button" class="skill-roll-btn"
+                data-action="roll-skill"
+                data-skill="{{sk}}"
+                data-attr="intelligence"
+                title="Roll {{sk}}">⚄</button>
+      </div>
+      {{/each}}
+    </div>
+
+    {{!-- TECHNICAL / MAGIC / VEHICLE SKILLS --}}
+    <div class="skill-group">
+      <h4 class="skill-group-label">Technical / Magic / Vehicle</h4>
+      {{#each (array "computer" "cracking" "electronics" "electronicWarfare" "cybertechnology" "pilotingGround" "pilotingAir" "pilotingWater" "sorcery" "conjuring" "enchanting" "assensing" "astralCombat") as |sk|}}
+      <div class="skill-row">
+        <span class="skill-name">{{sk}}</span>
+        <input type="number" name="system.skills.{{sk}}.value"
+               value="{{lookup (lookup ../system.skills sk) 'value'}}"
+               min="0" max="12" class="skill-val"/>
+        <input type="text" name="system.skills.{{sk}}.specialization"
+               value="{{lookup (lookup ../system.skills sk) 'specialization'}}"
+               class="skill-spec" placeholder="spec"/>
+        <button type="button" class="skill-roll-btn"
+                data-action="roll-skill"
+                data-skill="{{sk}}"
+                data-attr="intelligence"
+                title="Roll {{sk}}">⚄</button>
+      </div>
+      {{/each}}
+    </div>
+
+  </div>
+
+  {{!-- Knowledge / Language Skills --}}
+  <div class="knowledge-skills">
+    <h4>Knowledge Skills</h4>
+    {{#each system.knowledgeSkills as |ks idx|}}
+    <div class="skill-row free-skill" data-idx="{{idx}}">
+      <input type="text"   name="system.knowledgeSkills.{{idx}}.name"     value="{{ks.name}}" placeholder="Skill name" class="free-skill-name"/>
+      <input type="number" name="system.knowledgeSkills.{{idx}}.value"    value="{{ks.value}}" min="1" max="12" class="skill-val"/>
+      <input type="text"   name="system.knowledgeSkills.{{idx}}.specialization" value="{{ks.specialization}}" placeholder="spec" class="skill-spec"/>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="language-skills">
+    <h4>Languages</h4>
+    {{#each system.languageSkills as |ls idx|}}
+    <div class="skill-row free-skill" data-idx="{{idx}}">
+      <input type="text"   name="system.languageSkills.{{idx}}.name"  value="{{ls.name}}"  placeholder="Language"/>
+      <input type="number" name="system.languageSkills.{{idx}}.value" value="{{ls.value}}" min="1" max="12" class="skill-val"/>
+      <input type="checkbox" name="system.languageSkills.{{idx}}.native" {{#if ls.native}}checked{{/if}}/> Native
+    </div>
+    {{/each}}
+  </div>
+
+</div>

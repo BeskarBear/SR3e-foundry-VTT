@@ -1,0 +1,102 @@
+{{!-- Gear List — Weapons, Armor, Cyberware, Programs, Contacts, General Gear --}}
+<div class="gear-panel">
+
+  {{!-- WEAPONS --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Weapons</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="weapon">+</button>
+    </div>
+    {{#each weapons as |w|}}
+    <div class="item-row" data-item-id="{{w.id}}">
+      <img class="item-img" src="{{w.img}}" alt="{{w.name}}"/>
+      <span class="item-name">{{w.name}}</span>
+      <span class="item-damage">{{w.system.damageString}}</span>
+      <span class="item-mode">{{w.system.mode}}</span>
+      {{#if w.system.isRanged}}
+      <span class="item-ammo">{{w.system.ammo.current}}/{{w.system.ammo.max}}</span>
+      <button type="button" class="item-action-btn" data-action="reload" title="Reload">⟳</button>
+      {{/if}}
+      <button type="button" class="item-action-btn" data-action="roll-weapon" title="Roll attack">⚄</button>
+      <button type="button" class="item-action-btn" data-action="item-edit"   title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- ARMOR --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Armor</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="armor">+</button>
+    </div>
+    {{#each armor as |a|}}
+    <div class="item-row" data-item-id="{{a.id}}">
+      <img class="item-img" src="{{a.img}}" alt="{{a.name}}"/>
+      <span class="item-name">{{a.name}}</span>
+      <span class="item-armor">B{{a.system.totalB}}/I{{a.system.totalI}}</span>
+      <span class="item-equipped {{#unless a.system.equipped}}not-equipped{{/unless}}">
+        {{#if a.system.equipped}}✓{{else}}—{{/if}}
+      </span>
+      <button type="button" class="item-action-btn" data-action="toggle-equipped" title="Toggle equipped">⊙</button>
+      <button type="button" class="item-action-btn" data-action="item-edit"   title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- CYBERWARE --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Cyberware / Bioware</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="cyberware">+</button>
+    </div>
+    {{#each cyberware as |c|}}
+    <div class="item-row" data-item-id="{{c.id}}">
+      <img class="item-img" src="{{c.img}}" alt="{{c.name}}"/>
+      <span class="item-name">{{c.name}}</span>
+      <span class="item-ess">−{{c.system.actualEssence}} Ess</span>
+      <span class="item-grade">{{c.system.grade}}</span>
+      <button type="button" class="item-action-btn" data-action="item-edit"   title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- GEAR --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Gear</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="gear">+</button>
+    </div>
+    {{#each gear as |g|}}
+    <div class="item-row" data-item-id="{{g.id}}">
+      <img class="item-img" src="{{g.img}}" alt="{{g.name}}"/>
+      <span class="item-name">{{g.name}}</span>
+      <span class="item-qty">×{{g.system.quantity}}</span>
+      <span class="item-rating">R{{g.system.rating}}</span>
+      <button type="button" class="item-action-btn" data-action="item-edit"   title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- CONTACTS --}}
+  <div class="item-section">
+    <div class="item-section-header">
+      <h4>Contacts</h4>
+      <button type="button" class="item-create-btn" data-action="item-create" data-type="contact">+</button>
+    </div>
+    {{#each contacts as |c|}}
+    <div class="item-row" data-item-id="{{c.id}}">
+      <img class="item-img" src="{{c.img}}" alt="{{c.name}}"/>
+      <span class="item-name">{{c.name}}</span>
+      <span class="item-contact-rating">Rating {{c.system.rating}}</span>
+      <span class="item-contact-role">{{c.system.role}}</span>
+      <button type="button" class="item-action-btn" data-action="item-edit"   title="Edit">✏</button>
+      <button type="button" class="item-action-btn delete" data-action="item-delete" title="Delete">✕</button>
+    </div>
+    {{/each}}
+  </div>
+
+</div>

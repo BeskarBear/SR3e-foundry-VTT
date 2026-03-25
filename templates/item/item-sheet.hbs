@@ -1,0 +1,339 @@
+{{!-- Item Sheet — SR3 (routes by item type) --}}
+<div class="sr3-sheet item-sheet item-{{type}}">
+
+  <header class="sheet-header item-header">
+    <img class="profile-img" src="{{item.img}}" alt="{{item.name}}" data-edit="img">
+    <div class="header-fields">
+      <h1><input type="text" name="name" value="{{item.name}}"/></h1>
+      <div class="item-type-badge">{{type}}</div>
+    </div>
+  </header>
+
+  <div class="item-body">
+
+    {{!-- ── WEAPON ─────────────────────────────────────────────────────── --}}
+    {{#if (eq type "weapon")}}
+    <div class="item-fields">
+      <div class="form-group">
+        <label>Type</label>
+        <select name="system.weaponType">
+          {{#each (array "melee" "ranged" "thrown" "grenade" "explosive") as |t|}}
+          <option value="{{t}}" {{#if (eq ../system.weaponType t)}}selected{{/if}}>{{t}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select name="system.category">
+          {{#each (array "pistols" "smgs" "rifles" "heavyWeapons" "shotguns" "assaultRifles" "sniperRifles" "machineGuns" "blades" "clubs" "unarmedCombat" "throwingWeapons" "grenades" "launchers" "exoticMelee" "exoticRanged") as |c|}}
+          <option value="{{c}}" {{#if (eq ../system.category c)}}selected{{/if}}>{{c}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Power</label>
+        <input type="number" name="system.power" value="{{system.power}}" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Damage Level</label>
+        <select name="system.damageLevel">
+          {{#each (array "L" "M" "S" "D") as |dl|}}
+          <option value="{{dl}}" {{#if (eq ../system.damageLevel dl)}}selected{{/if}}>{{dl}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mode</label>
+        <select name="system.mode">
+          {{#each (array "SS" "SA" "BF" "FA" "SS/SA" "SA/BF" "SA/BF/FA" "BF/FA") as |m|}}
+          <option value="{{m}}" {{#if (eq ../system.mode m)}}selected{{/if}}>{{m}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Recoil Comp</label>
+        <input type="number" name="system.recoilComp" value="{{system.recoilComp}}" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Ammo Max</label>
+        <input type="number" name="system.ammo.max" value="{{system.ammo.max}}" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Reach</label>
+        <input type="number" name="system.reach" value="{{system.reach}}" min="0" max="3"/>
+      </div>
+      <div class="form-group">
+        <label>STR-based?</label>
+        <input type="checkbox" name="system.strBased" {{#if system.strBased}}checked{{/if}}/>
+      </div>
+      <div class="form-group">
+        <label>Linked Skill</label>
+        <input type="text" name="system.linkedSkill" value="{{system.linkedSkill}}"/>
+      </div>
+      <div class="form-group">
+        <label>Conceal</label>
+        <input type="number" name="system.conceal" value="{{system.conceal}}"/>
+      </div>
+      <div class="form-group">
+        <label>Avail</label>
+        <input type="text" name="system.avail" value="{{system.avail}}"/>
+      </div>
+      <div class="form-group">
+        <label>Cost (¥)</label>
+        <input type="number" name="system.cost" value="{{system.cost}}" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Legal</label>
+        <select name="system.legalStatus">
+          {{#each (array "legal" "restricted" "forbidden") as |ls|}}
+          <option value="{{ls}}" {{#if (eq ../system.legalStatus ls)}}selected{{/if}}>{{ls}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Source</label>
+        <input type="text" name="system.source" value="{{system.source}}"/>
+      </div>
+    </div>
+    {{/if}}
+
+    {{!-- ── ARMOR ──────────────────────────────────────────────────────── --}}
+    {{#if (eq type "armor")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Ballistic</label><input type="number" name="system.armorB" value="{{system.armorB}}" min="0"/></div>
+      <div class="form-group"><label>Impact</label><input type="number" name="system.armorI" value="{{system.armorI}}" min="0"/></div>
+      <div class="form-group"><label>Type</label>
+        <select name="system.armorType">
+          {{#each (array "clothing" "jacket" "coat" "vest" "fullbody" "helmet" "shield" "militaryArmor" "securityArmor") as |t|}}
+          <option value="{{t}}" {{#if (eq ../system.armorType t)}}selected{{/if}}>{{t}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Conceal</label><input type="number" name="system.conceal" value="{{system.conceal}}"/></div>
+      <div class="form-group"><label>Avail</label><input type="text" name="system.avail" value="{{system.avail}}"/></div>
+      <div class="form-group"><label>Cost (¥)</label><input type="number" name="system.cost" value="{{system.cost}}" min="0"/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── AMMO ───────────────────────────────────────────────────────── --}}
+    {{#if (eq type "ammo")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Type</label>
+        <select name="system.ammoType">
+          {{#each (array "Regular" "Hollow Point" "Explosive" "APDS" "Flechette" "Gel Rounds" "Stick-n-Shock" "Tracer" "Subsonic" "Injection" "ExEx" "White Phosphorus" "Silver" "Capsule" "Custom") as |t|}}
+          <option value="{{t}}" {{#if (eq ../system.ammoType t)}}selected{{/if}}>{{t}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Qty</label><input type="number" name="system.quantity" value="{{system.quantity}}" min="0"/></div>
+      <div class="form-group"><label>Power Mod</label><input type="number" name="system.powerMod" value="{{system.powerMod}}"/></div>
+      <div class="form-group"><label>Level Change</label>
+        <select name="system.levelChange">
+          {{#each (array "none" "up1" "up2" "down1" "down2") as |lc|}}
+          <option value="{{lc}}" {{#if (eq ../system.levelChange lc)}}selected{{/if}}>{{lc}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Cost (¥)</label><input type="number" name="system.cost" value="{{system.cost}}" min="0"/></div>
+      <div class="form-group"><label>Per Rounds</label><input type="number" name="system.perRounds" value="{{system.perRounds}}" min="1"/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── SPELL ──────────────────────────────────────────────────────── --}}
+    {{#if (eq type "spell")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Category</label>
+        <select name="system.category">
+          {{#each (array "Combat" "Detection" "Health" "Illusion" "Manipulation") as |c|}}
+          <option value="{{c}}" {{#if (eq ../system.category c)}}selected{{/if}}>{{c}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Type</label>
+        <select name="system.spellType">
+          {{#each (array "Mana" "Physical") as |st|}}
+          <option value="{{st}}" {{#if (eq ../system.spellType st)}}selected{{/if}}>{{st}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Subtype</label>
+        <select name="system.subType">
+          {{#each (array "direct" "indirect" "active" "passive") as |sub|}}
+          <option value="{{sub}}" {{#if (eq ../system.subType sub)}}selected{{/if}}>{{sub}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Range</label>
+        <select name="system.range">
+          {{#each (array "LOS" "Touch" "LOS(A)" "Self" "Special") as |r|}}
+          <option value="{{r}}" {{#if (eq ../system.range r)}}selected{{/if}}>{{r}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Damage Level</label>
+        <select name="system.damageLevel">
+          {{#each (array "none" "L" "M" "S" "D") as |dl|}}
+          <option value="{{dl}}" {{#if (eq ../system.damageLevel dl)}}selected{{/if}}>{{dl}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Duration</label>
+        <select name="system.duration">
+          {{#each (array "Instant" "Sustained" "Permanent") as |d|}}
+          <option value="{{d}}" {{#if (eq ../system.duration d)}}selected{{/if}}>{{d}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Drain</label><input type="text" name="system.drain" value="{{system.drain}}"/></div>
+      <div class="form-group"><label>Force</label><input type="number" name="system.force" value="{{system.force}}" min="0"/></div>
+      <div class="form-group"><label>Sustained</label><input type="checkbox" name="system.sustained" {{#if system.sustained}}checked{{/if}}/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── ADEPT POWER ────────────────────────────────────────────────── --}}
+    {{#if (eq type "adeptpower")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Category</label>
+        <select name="system.category">
+          {{#each (array "combat" "physical" "mental" "social" "detection" "other") as |c|}}
+          <option value="{{c}}" {{#if (eq ../system.category c)}}selected{{/if}}>{{c}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>PP Cost</label><input type="number" name="system.ppCost" value="{{system.ppCost}}" min="0" step="0.25"/></div>
+      <div class="form-group"><label>Leveled</label><input type="checkbox" name="system.isLeveled" {{#if system.isLeveled}}checked{{/if}}/></div>
+      {{#if system.isLeveled}}
+      <div class="form-group"><label>Level</label><input type="number" name="system.level" value="{{system.level}}" min="1" max="6"/></div>
+      {{/if}}
+      <div class="form-group"><label>Effect</label><input type="text" name="system.effect" value="{{system.effect}}"/></div>
+      <div class="form-group"><label>Activation</label>
+        <select name="system.activation">
+          {{#each (array "passive" "active" "sustained") as |a|}}
+          <option value="{{a}}" {{#if (eq ../system.activation a)}}selected{{/if}}>{{a}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── CYBERWARE ──────────────────────────────────────────────────── --}}
+    {{#if (eq type "cyberware")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Ware Type</label>
+        <select name="system.wareType">
+          {{#each (array "cyber" "bio" "nano" "gene" "cultured") as |wt|}}
+          <option value="{{wt}}" {{#if (eq ../system.wareType wt)}}selected{{/if}}>{{wt}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Grade</label>
+        <select name="system.grade">
+          {{#each (array "used" "standard" "alpha" "beta" "delta") as |g|}}
+          <option value="{{g}}" {{#if (eq ../system.grade g)}}selected{{/if}}>{{g}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Essence Cost</label><input type="number" name="system.essenceCost" value="{{system.essenceCost}}" min="0" step="0.1"/></div>
+      <div class="form-group"><label>Actual Essence</label><span class="derived-value">{{system.actualEssence}}</span></div>
+      <div class="form-group"><label>Category</label>
+        <select name="system.category">
+          {{#each (array "augmentation" "headware" "eyeware" "earware" "bodyware" "cyberLimb" "bioware" "nanotechnology" "cosmetic") as |c|}}
+          <option value="{{c}}" {{#if (eq ../system.category c)}}selected{{/if}}>{{c}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Avail</label><input type="text" name="system.avail" value="{{system.avail}}"/></div>
+      <div class="form-group"><label>Cost (¥)</label><input type="number" name="system.cost" value="{{system.cost}}" min="0"/></div>
+      <div class="form-group"><label>Installed</label><input type="checkbox" name="system.installed" {{#if system.installed}}checked{{/if}}/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── EDGE / FLAW ────────────────────────────────────────────────── --}}
+    {{#if (eq type "edgeflaw")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Type</label>
+        <select name="system.type">
+          <option value="edge" {{#if (eq system.type "edge")}}selected{{/if}}>Edge</option>
+          <option value="flaw" {{#if (eq system.type "flaw")}}selected{{/if}}>Flaw</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Karma Cost</label><input type="number" name="system.karmaCost" value="{{system.karmaCost}}" min="0"/></div>
+      <div class="form-group"><label>Leveled</label><input type="checkbox" name="system.isLeveled" {{#if system.isLeveled}}checked{{/if}}/></div>
+      {{#if system.isLeveled}}
+      <div class="form-group"><label>Level</label><input type="number" name="system.level" value="{{system.level}}" min="1" max="6"/></div>
+      {{/if}}
+      <div class="form-group"><label>Effect</label><input type="text" name="system.effect" value="{{system.effect}}"/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── CONTACT ─────────────────────────────────────────────────────── --}}
+    {{#if (eq type "contact")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Rating (1–3)</label><input type="number" name="system.rating" value="{{system.rating}}" min="1" max="3"/></div>
+      <div class="form-group"><label>Role</label><input type="text" name="system.role" value="{{system.role}}"/></div>
+      <div class="form-group"><label>Affiliation</label><input type="text" name="system.affiliation" value="{{system.affiliation}}"/></div>
+      <div class="form-group"><label>Last Contact</label><input type="text" name="system.lastContact" value="{{system.lastContact}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── GEAR ─────────────────────────────────────────────────────────── --}}
+    {{#if (eq type "gear")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Category</label>
+        <select name="system.category">
+          {{#each (array "electronics" "commlink" "cyberdeck" "medical" "disguise" "explosives" "survival" "docsForgery" "credstick" "weaponMod" "security" "drone" "skillsoft" "focus" "reagent" "magicSupplies" "surveillance" "breaking" "misc") as |c|}}
+          <option value="{{c}}" {{#if (eq ../system.category c)}}selected{{/if}}>{{c}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Qty</label><input type="number" name="system.quantity" value="{{system.quantity}}" min="0"/></div>
+      <div class="form-group"><label>Rating</label><input type="number" name="system.rating" value="{{system.rating}}" min="0"/></div>
+      <div class="form-group"><label>Is Cyberdeck</label><input type="checkbox" name="system.isCyberdeck" {{#if system.isCyberdeck}}checked{{/if}}/></div>
+      {{#if system.isCyberdeck}}
+      <div class="form-group"><label>MPCP</label><input type="number" name="system.cyberdeck.mpcp" value="{{system.cyberdeck.mpcp}}" min="0"/></div>
+      <div class="form-group"><label>Bod</label><input type="number" name="system.cyberdeck.bod" value="{{system.cyberdeck.bod}}" min="0"/></div>
+      <div class="form-group"><label>Sensor</label><input type="number" name="system.cyberdeck.sensor" value="{{system.cyberdeck.sensor}}" min="0"/></div>
+      <div class="form-group"><label>Masking</label><input type="number" name="system.cyberdeck.masking" value="{{system.cyberdeck.masking}}" min="0"/></div>
+      <div class="form-group"><label>Evasion</label><input type="number" name="system.cyberdeck.evasion" value="{{system.cyberdeck.evasion}}" min="0"/></div>
+      <div class="form-group"><label>Hardening</label><input type="number" name="system.cyberdeck.hardening" value="{{system.cyberdeck.hardening}}" min="0"/></div>
+      {{/if}}
+      <div class="form-group"><label>Avail</label><input type="text" name="system.avail" value="{{system.avail}}"/></div>
+      <div class="form-group"><label>Cost (¥)</label><input type="number" name="system.cost" value="{{system.cost}}" min="0"/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- ── PROGRAM ──────────────────────────────────────────────────────── --}}
+    {{#if (eq type "program")}}
+    <div class="item-fields">
+      <div class="form-group"><label>Program Type</label>
+        <select name="system.programType">
+          {{#each (array "utility" "combat" "defense" "communications" "sensor" "masking" "evasion" "bod" "agent" "ic" "otaku") as |pt|}}
+          <option value="{{pt}}" {{#if (eq ../system.programType pt)}}selected{{/if}}>{{pt}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group"><label>Rating</label><input type="number" name="system.rating" value="{{system.rating}}" min="1"/></div>
+      <div class="form-group"><label>Active</label><input type="checkbox" name="system.active" {{#if system.active}}checked{{/if}}/></div>
+      <div class="form-group"><label>Linked Attribute</label><input type="text" name="system.linkedAttribute" value="{{system.linkedAttribute}}"/></div>
+      <div class="form-group"><label>Pool Bonus</label><input type="number" name="system.poolBonus" value="{{system.poolBonus}}"/></div>
+      <div class="form-group"><label>Avail</label><input type="text" name="system.avail" value="{{system.avail}}"/></div>
+      <div class="form-group"><label>Cost (¥)</label><input type="number" name="system.cost" value="{{system.cost}}" min="0"/></div>
+      <div class="form-group"><label>Source</label><input type="text" name="system.source" value="{{system.source}}"/></div>
+    </div>
+    {{/if}}
+
+    {{!-- Description (all types) --}}
+    <div class="form-group full description-group">
+      <label>Description</label>
+      {{editor system.description target="system.description" button=true owner=owner editable=editable}}
+    </div>
+
+  </div>
+</div>
